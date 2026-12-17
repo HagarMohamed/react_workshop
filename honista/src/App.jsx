@@ -1,0 +1,28 @@
+import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
+import { HeroUIProvider } from "@heroui/react";
+
+import LoginPage from "./pages/LoginPage.jsx";
+import SignupPage from "./pages/SignupPage.jsx";
+import HomePage from "./pages/HomePage.jsx";
+import ProfilePage from "./pages/ProfilePage.jsx";
+import PostPage from "./pages/PostPage.jsx";
+
+function App() {
+  const navigate = useNavigate();
+
+  return (
+    // navigate lets HeroUI links use react-router instead of reloading the page
+    <HeroUIProvider navigate={navigate}>
+      <Routes>
+        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/home" element={<HomePage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/post/:postId" element={<PostPage />} />
+      </Routes>
+    </HeroUIProvider>
+  );
+}
+
+export default App;

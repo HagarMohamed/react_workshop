@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@plugin "./hero.js";
+/* HeroUI's styles live in node_modules, so Tailwind must scan them too */
+@source "../node_modules/@heroui/theme/dist/**/*.{js,mjs,jsx}";
+@custom-variant dark (&:is(.dark *));
+
+body {
+  background: #f4f6fb;
+}
