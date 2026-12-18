@@ -1,13 +1,18 @@
-import { useState } from "react";
+import { forwardRef, useState } from "react";
 import { Input } from "@heroui/react";
 import { Lock, Eye, EyeOff } from "lucide-react";
 
-// A password field with a button to show / hide the text.
-function PasswordInput({ placeholder = "Password" }) {
+
+const PasswordInput = forwardRef(function PasswordInput(
+  { placeholder = "Password", isInvalid, errorMessage, ...props },
+  ref
+) {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
     <Input
+      ref={ref}
+      {...props}
       type={showPassword ? "text" : "password"}
       placeholder={placeholder}
       variant="bordered"
@@ -28,6 +33,6 @@ function PasswordInput({ placeholder = "Password" }) {
       }
     />
   );
-}
+})
 
 export default PasswordInput;

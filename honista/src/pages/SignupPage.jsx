@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button, Input, Link, Select, SelectItem } from "@heroui/react";
 import { User, AtSign, Mail, Calendar } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { signupSchema } from "../schema/authSchema.js";
@@ -26,6 +26,7 @@ function SignupPage() {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(signupSchema),
@@ -33,23 +34,34 @@ function SignupPage() {
   });
 
   const onSubmit = async (formData) => {
+    console.log("on submit")
     setApiError("");
     setIsLoading(true);
 
     try {
       const response = await signupUser(formData);
       console.log("Account created:", response);
-      navigate("/login");
+      if(response.success){
+        navigate("/login");
+
+      }else{
+        setApiError(response.message || "Error Occured")
+      }
+      
     } catch (err) {
       setApiError(
-        err.response?.data?.message ||
-          err.response?.data?.error ||
-          "Something went wrong while creating your account"
+        err.response?.data?.message || "Error Occured"
       );
     } finally {
       setIsLoading(false);
     }
   };
+
+   const onInvalid = (validationErrors) => {
+    console.log("Validation failed:", validationErrors);
+  };
+
+
 
   return (
     <AuthLayout
@@ -68,7 +80,7 @@ function SignupPage() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3">
+      <form onSubmit={handleSubmit(onSubmit, onInvalid)} className="flex flex-col gap-3">
         {textFields.map(({ name, placeholder, Icon, type }) => (
           <Input
             key={name}
@@ -83,17 +95,24 @@ function SignupPage() {
           />
         ))}
 
-        <Select
-          placeholder="Select Gender"
-          variant="bordered"
-          size="sm"
-          isInvalid={!!errors.gender}
-          errorMessage={errors.gender?.message}
-          {...register("gender")}
-        >
-          <SelectItem key="male">Male</SelectItem>
-          <SelectItem key="female">Female</SelectItem>
-        </Select>
+        <Controller
+          name="gender"
+          control={control}
+          render={({ field }) => (
+            <Select
+              placeholder="Select Gender"
+              variant="bordered"
+              size="sm"
+              selectedKeys={field.value ? [field.value] : []}
+              onSelectionChange={(keys) => field.onChange(Array.from(keys)[0])}
+              isInvalid={!!errors.gender}
+              errorMessage={errors.gender?.message}
+            >
+              <SelectItem key="male">Male</SelectItem>
+              <SelectItem key="female">Female</SelectItem>
+            </Select>
+          )}
+        />
 
         <PasswordInput
           placeholder="Password"
