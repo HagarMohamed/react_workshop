@@ -2,9 +2,38 @@ import AppLayout from "../components/AppLayout.jsx";
 import StoryList from "../components/StoryList.jsx";
 import PostCard from "../components/PostCard.jsx";
 import ExplorePanel from "../components/ExplorePanel.jsx";
-import { posts } from "../data/mockData.js";
+import { getAllPosts } from "../data/postServices.js";
+import { useEffect, useState } from "react";
 
 function HomePage() {
+
+   const [posts, setPosts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const fetchPosts = async () => {
+      try {
+        setIsLoading(true);
+        const response = await getAllPosts();
+        console.log("Posts Response:", response);
+
+        // بنخزن مصفوفة البوستات (على حسب شكل الـ Response من السيرفر)
+        setPosts(response.data?.posts || []);
+      } catch (err) {
+        setError(err.response?.data?.message || "Failed to load posts");
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchPosts();
+  }, []);
+
+  if (isLoading) return <p className="text-center p-10">Loading posts...</p>;
+  if (error) return <p className="text-center text-red-500 p-10">{error}</p>;
+
+
   return (
     <AppLayout>
       <div className="flex gap-4">

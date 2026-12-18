@@ -31,8 +31,8 @@ export const loginUser = async (credentials) => {
   });
   console.log("response", response);
   if(response.data.success){
-    localStorage.setItem("token", response.data?.token);
-    localStorage.setItem("user", JSON.stringify(response.data?.user));
+    localStorage.setItem("token", response.data?.data?.token);
+    localStorage.setItem("user", JSON.stringify(response.data?.data?.user));
   }
 
   return response.data;

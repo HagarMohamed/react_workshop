@@ -12,7 +12,7 @@ function PostCard({ post }) {
     <Card shadow="sm" className="w-full">
       <CardHeader className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Avatar src={post.user.avatar} size="sm" />
+          <Avatar src={post.user.photo} size="sm" />
           <div>
             <p className="text-sm font-medium text-slate-800">{post.user.name}</p>
             <p className="text-xs text-slate-400">@{post.user.username}</p>
@@ -25,12 +25,20 @@ function PostCard({ post }) {
 
       <CardBody className="gap-3 pt-0">
         {/* Click the image to open the post page */}
-        <img
+       {
+        post.image && (
+         <img
           src={post.image}
           alt={post.caption}
           className="h-64 w-full cursor-pointer rounded-xl object-cover"
           onClick={() => navigate(`/post/${post.id}`)}
-        />
+        />)
+       }
+
+       <p className="text-sm text-slate-700">
+          {post.body}
+    
+        </p>
 
         <div className="flex items-center gap-4 text-sm text-slate-600">
           <button
@@ -42,19 +50,16 @@ function PostCard({ post }) {
               className={liked ? "text-red-500" : ""}
               fill={liked ? "currentColor" : "none"}
             />
-            {post.likes}
+            {post.likesCount}
           </button>
           <span className="flex items-center gap-1">
             <MessageCircle size={18} />
-            {post.comments}
+            {post.commentsCount}
           </span>
           <Send size={18} />
         </div>
 
-        <p className="text-sm text-slate-700">
-          {post.caption}{" "}
-          <span className="text-sky-500">{post.hashtags.join(" ")}</span>
-        </p>
+        
       </CardBody>
     </Card>
   );
