@@ -15,3 +15,17 @@ export const getAllPosts = async () => {
   console.log(response, "response")
   return response.data;
 };
+
+
+
+export const getSinglePost = async (postId) => {
+  const token = localStorage.getItem("token");
+
+  const response = await axios.get(`${POSTS_URL}/${postId}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  return response.data;
+};

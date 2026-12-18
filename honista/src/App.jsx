@@ -5,8 +5,8 @@ import LoginPage from "./pages/LoginPage.jsx";
 import SignupPage from "./pages/SignupPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
-import PostPage from "./pages/PostPage.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import PostDetailsPage from "./pages/PostDetailPage.jsx";
 
 function App() {
   const navigate = useNavigate();
@@ -34,7 +34,15 @@ function App() {
           </ProtectedRoute>
         }
       />
-        <Route path="/post/:postId" element={<PostPage />} />
+        <Route
+          path="/post/:id"
+          element={
+            <ProtectedRoute>
+              <PostDetailsPage />
+            </ProtectedRoute>
+          }
+        />
+
       </Routes>
     </HeroUIProvider>
   );

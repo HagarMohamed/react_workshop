@@ -31,7 +31,7 @@ function PostCard({ post }) {
           src={post.image}
           alt={post.caption}
           className="h-64 w-full cursor-pointer rounded-xl object-cover"
-          onClick={() => navigate(`/post/${post.id}`)}
+         onClick={() => navigate(`/post/${post._id}`)}
         />)
        }
 
