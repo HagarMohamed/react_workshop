@@ -8,6 +8,10 @@ function PostCard({ post }) {
   const navigate = useNavigate();
   const [liked, setLiked] = useState(false);
 
+   const openPost = () => {
+    navigate(`/post/${post._id}`);
+  };
+
   return (
     <Card shadow="sm" className="w-full">
       <CardHeader className="flex items-center justify-between">
@@ -25,20 +29,24 @@ function PostCard({ post }) {
 
       <CardBody className="gap-3 pt-0">
         {/* Click the image to open the post page */}
-       {
-        post.image && (
-         <img
-          src={post.image}
-          alt={post.caption}
-          className="h-64 w-full cursor-pointer rounded-xl object-cover"
-         onClick={() => navigate(`/post/${post._id}`)}
-        />)
-       }
+       {post.image && (
+          <img
+            src={post.image}
+            alt={post.body || "Post image"}
+            className="h-64 w-full cursor-pointer rounded-xl object-cover"
+            onClick={openPost}
+          />
+        )}
 
-       <p className="text-sm text-slate-700">
-          {post.body}
-    
-        </p>
+
+        {post.body && (
+          <p
+            onClick={openPost}
+            className="cursor-pointer text-sm text-slate-700 hover:text-slate-900"
+          >
+            {post.body}
+          </p>
+        )}
 
         <div className="flex items-center gap-4 text-sm text-slate-600">
           <button

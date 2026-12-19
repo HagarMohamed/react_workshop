@@ -4,6 +4,7 @@ import {
   BadgeCheck,
   Bookmark,
   Eye,
+  Globe,
   Heart,
   Link as LinkIcon,
   MessageCircle,
@@ -25,6 +26,7 @@ function PostDetailsPage() {
   const [post, setPost] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
 
 
 
@@ -33,7 +35,7 @@ function PostDetailsPage() {
       try {
         setIsLoading(true);
         const postData = await getSinglePost(id);
-        setPost(postData);
+        setPost(postData.data?.post);
       } catch (err) {
         setError(err.response?.data?.message || "Failed to load post details");
       } finally {
@@ -43,12 +45,6 @@ function PostDetailsPage() {
 
     if (id) fetchPostDetails();
   }, [id]);
-
-
-  if (isLoading) return <p className="text-center p-10">Loading post...</p>;
-  if (error) return <p className="text-center text-red-500 p-10">{error}</p>;
-  if (!post) return <p className="text-center p-10">Post not found</p>;
-
 
 
   if (isLoading) {
@@ -76,12 +72,21 @@ function PostDetailsPage() {
   }
 
   const stats = [
-    { Icon: Heart, value: post.likes },
-    { Icon: MessageCircle, value: post.comments },
-    { Icon: Share2, value: post.shares },
-    { Icon: Bookmark, value: post.saves },
-    { Icon: Eye, value: post.views },
+    { Icon: Heart, value: post.likesCount ?? 0, label: "Likes" },
+    { Icon: MessageCircle, value: post.commentsCount ?? 0, label: "Comments" },
+    { Icon: Share2, value: post.sharesCount ?? 0, label: "Shares" },
+    {
+      Icon: Bookmark,
+      value: post.bookmarked ? "Saved" : "Not saved",
+      label: "Bookmark",
+    },
   ];
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(window.location.href);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
     <AppLayout>
@@ -96,18 +101,18 @@ function PostDetailsPage() {
         </Button>
 
         <div className={`mt-3 grid gap-6 ${post.image ? "md:grid-cols-2" : "grid-cols-1"}`}>
-          {/* العمود الشمال: الصورة لو موجودة */}
+
           {post.image && (
             <img
               src={post.image}
-              alt={post.body || "Post image"}
+              alt="post image"
               className="h-full max-h-[520px] w-full rounded-xl object-cover"
             />
           )}
 
           {/* Right: details */}
           <div className="flex flex-col gap-4">
-            {/* بيانات صاحب البوست (user.photo, user.name, user.username) */}
+            {/* بيانات صاحب البوست + التاريخ + الخصوصية (privacy) */}
             <div className="flex items-center gap-3">
               <Avatar src={post.user?.photo} name={post.user?.name} />
               <div>
@@ -115,9 +120,18 @@ function PostDetailsPage() {
                   {post.user?.name}
                   <BadgeCheck size={14} className="text-sky-500" />
                 </p>
-                <p className="text-xs text-slate-400">
-                  @{post.user?.username} ·{" "}
-                  {new Date(post.createdAt).toLocaleDateString()}
+                <p className="flex items-center gap-1.5 text-xs text-slate-400">
+                  <span>@{post.user?.username}</span>
+                  <span>·</span>
+                  <span>{new Date(post.createdAt).toLocaleDateString()}</span>
+                  {post.privacy && (
+                    <>
+                      <span>·</span>
+                      <span className="inline-flex items-center gap-0.5 capitalize">
+                        <Globe size={11} /> {post.privacy}
+                      </span>
+                    </>
+                  )}
                 </p>
               </div>
             </div>
@@ -138,8 +152,13 @@ function PostDetailsPage() {
               <Button size="sm" variant="flat" startContent={<Heart size={14} />}>
                 Like
               </Button>
-              <Button size="sm" variant="flat" startContent={<LinkIcon size={14} />}>
-                Copy Link
+              <Button
+                size="sm"
+                variant="flat"
+                startContent={<LinkIcon size={14} />}
+                onPress={handleCopyLink}
+              >
+                {copied ? "Copied!" : "Copy Link"}
               </Button>
             </div>
 
