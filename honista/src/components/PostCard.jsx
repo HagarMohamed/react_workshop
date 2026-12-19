@@ -1,16 +1,27 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Avatar, Button, Card, CardBody, CardHeader, Dropdown, DropdownItem, DropdownMenu, DropdownTrigger, Textarea } from "@heroui/react";
 import { Heart, MessageCircle, Send, MoreHorizontal, Pencil, Trash2, X, ImagePlus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { deletePost, updatePost } from "../data/postServices";
+import { deletePost, getPostLikes, updatePost } from "../data/postServices";
 
 
 function PostCard({ post, onPostUpdated }) {
 
-  const user = JSON.parse(localStorage.getItem('user'))
+const navigate = useNavigate();
+ const [liked, setLiked] = useState(false);
+ const [likeCount, setLikeCount] = useState(post.likesCount ?? 0);
+
+const user = JSON.parse(localStorage.getItem('user'))
+
+useEffect(() => {
+  const userid = post.likes?.find((id) => id === user?._id);
+
+  if (userid) {
+    setLiked(true);
+  }
+}, [post.likes, user?._id]);
+
   
-  const navigate = useNavigate();
-  const [liked, setLiked] = useState(false);
 
   const [isEditing, setIsEditing] = useState(false);
   const [editBody, setEditBody] = useState(post.body || "");
@@ -61,7 +72,27 @@ const handleEditImageChange = (e) => {
   };
 
 
+const handleLikePost = async() =>{
+  try{
+    // console.log("handleLikePost")
+    const res = await getPostLikes(post._id)
+    console.log(res.data.liked, "likedddddddd")
+    setLiked(res.data?.liked)
+    setLikeCount(res.data?.likesCount)
+    // if(liked){
+    //   setLikeCount(likeCount + 1)
+    // }else{
+    //   setLikeCount(likeCount - 1)
+    // }
+    
 
+  }
+  catch (err) {
+      console.error("No Likes:", err);
+    } finally {
+      setIsLoading(false);
+   }
+}
 
 
 
@@ -213,14 +244,18 @@ const handleEditImageChange = (e) => {
         <div className="flex items-center gap-4 text-sm text-slate-600">
           <button
             className="flex items-center gap-1"
-            onClick={() => setLiked(!liked)}
+            onClick={() => 
+              handleLikePost()
+              // setLiked(!liked)
+              }
           >
             <Heart
               size={18}
               className={liked ? "text-red-500" : ""}
               fill={liked ? "currentColor" : "none"}
+              onPress={handleLikePost}
             />
-            {post.likesCount ?? 0}
+            {likeCount}
           </button>
 
           <button

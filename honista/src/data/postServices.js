@@ -94,3 +94,15 @@ export const deletePost = async (postId) => {
 
 
 
+export const getPostLikes = async (postId) => {
+  const token = localStorage.getItem("token");
+
+  const response = await axios.put(`${POSTS_URL}/${postId}/like`,{}, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  console.log("response likeess", response.data)
+  return response.data;
+};
