@@ -16,11 +16,17 @@ export const getPostComments = async (postId, page = 1, limit = 10) => {
   return response.data
 };
 
-export const createComment = async (postId, content) => {
+export const createComment = async (postId, content, imageFile) => {
   const token = localStorage.getItem("token");
 
   const formData = new FormData();
-  formData.append("content", content);
+  if(content){
+    formData.append("content", content);
+  }
+
+  if (imageFile) {
+    formData.append("image", imageFile);
+  }
 
   const response = await axios.post(
     `${POSTS_URL}/${postId}/comments`,
@@ -35,3 +41,28 @@ export const createComment = async (postId, content) => {
   return response.data;
 };
 
+
+
+export const updateComment = async (postId, commentId, content, imageFile) => {
+  const token = localStorage.getItem("token");
+
+  const formData = new FormData();
+  if (content && content.trim()) {
+    formData.append("content", content);
+  }
+  if (imageFile) {
+    formData.append("image", imageFile);
+  }
+
+  const response = await axios.put(
+    `${POSTS_URL}/${postId}/comments/${commentId}`,
+    formData,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+
+  return response.data;
+};
