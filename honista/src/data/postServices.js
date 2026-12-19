@@ -55,3 +55,42 @@ export const createPost = async (body, imageFile, privacy = "public") => {
 
   return response.data;
 };
+
+
+export const updatePost = async (postId, body, imageFile) => {
+  const token = localStorage.getItem("token");
+
+  const formData = new FormData();
+  if (body && body.trim()) {
+    formData.append("body", body);
+  }
+  if (imageFile) {
+    formData.append("image", imageFile);
+  }
+
+  const response = await axios.put(`${POSTS_URL}/${postId}`, formData, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      token: token,
+    },
+  });
+
+  return response.data;
+};
+
+export const deletePost = async (postId) => {
+  const token = localStorage.getItem("token");
+
+  const response = await axios.delete(`${POSTS_URL}/${postId}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      token: token,
+    },
+  });
+
+  return response.data;
+};
+
+
+
+

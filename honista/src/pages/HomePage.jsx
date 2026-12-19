@@ -31,7 +31,7 @@ function HomePage() {
   useEffect(() => {
     fetchPosts();
   }, []);
-  
+
   if (isLoading) return <p className="text-center p-10">Loading posts...</p>;
   if (error) return <p className="text-center text-red-500 p-10">{error}</p>;
 
@@ -43,7 +43,7 @@ function HomePage() {
         <div className="flex flex-1 flex-col gap-4">
           <CreatePost onPostCreated={fetchPosts}/>
           {posts.map((post) => (
-            <PostCard key={post.id} post={post} />
+            <PostCard key={post.id} post={post}  onPostUpdated={fetchPosts}/>
           ))}
         </div>
 
