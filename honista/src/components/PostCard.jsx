@@ -1,10 +1,13 @@
 import { useState } from "react";
-import { Avatar, Button, Card, CardBody, CardHeader } from "@heroui/react";
-import { Heart, MessageCircle, Send, MoreHorizontal } from "lucide-react";
+import { Avatar, Button, Card, CardBody, CardHeader, Dropdown, DropdownItem, DropdownMenu, DropdownTrigger } from "@heroui/react";
+import { Heart, MessageCircle, Send, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 // One post in the feed. The heart button toggles "liked" with local state.
 function PostCard({ post }) {
+
+  const user = JSON.parse(localStorage.getItem('user'))
+  
   const navigate = useNavigate();
   const [liked, setLiked] = useState(false);
 
@@ -23,7 +26,30 @@ function PostCard({ post }) {
           </div>
         </div>
         <Button isIconOnly variant="light" size="sm" aria-label="More options">
-          <MoreHorizontal size={18} />
+          {user._id == post.user._id &&(
+            <Dropdown placement="bottom-right">
+              <DropdownTrigger>
+                <Button isIconOnly variant="light" size="sm" aria-label="More options">
+                  <MoreHorizontal size={18} />
+                </Button>
+              </DropdownTrigger>
+
+              <DropdownMenu aria-label="Post actions">
+                <DropdownItem key="edit" startContent={<Pencil size={15} />}>
+                  Edit Post
+                </DropdownItem>
+                <DropdownItem
+                  key="delete"
+                  color="danger"
+                  className="text-danger"
+                  startContent={<Trash2 size={15} />}
+                >
+                  Delete Post
+                </DropdownItem>
+              </DropdownMenu>
+            </Dropdown>
+          )
+          }
         </Button>
       </CardHeader>
 

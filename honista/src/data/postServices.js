@@ -29,3 +29,29 @@ export const getSinglePost = async (postId) => {
 
   return response.data;
 };
+
+
+
+export const createPost = async (body, imageFile, privacy = "public") => {
+  const token = localStorage.getItem("token");
+
+  const formData = new FormData();
+  if (body && body.trim()) {
+    formData.append("body", body);
+  }
+  if (imageFile) {
+    formData.append("image", imageFile);
+  }
+  if (privacy) {
+    formData.append("privacy", privacy);
+  }
+
+  const response = await axios.post(POSTS_URL, formData, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      token: token,
+    },
+  });
+
+  return response.data;
+};
