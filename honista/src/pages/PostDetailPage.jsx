@@ -14,20 +14,32 @@ import { useNavigate, useParams } from "react-router-dom";
 
 import AppLayout from "../components/AppLayout.jsx";
 import CommentSection from "../components/CommentSection.jsx";
-import { getSinglePost } from "../data/postServices.js";
+import { getPostLikes, getSinglePost } from "../data/postServices.js";
 import { useEffect, useState } from "react";
 
 function PostDetailsPage() {
   
-  const { id } = useParams();
+   const { id } = useParams();
    const navigate = useNavigate();
-
+   const user = JSON.parse(localStorage.getItem('user'))
 
   const [post, setPost] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
 
+
+ const [liked, setLiked] = useState(false);
+ const [likeCount, setLikeCount] = useState(0);
+
+
+
+useEffect(() => {
+    if (!post) return;
+    const userid = post.likes?.find((uid) => uid === user?._id);
+    setLiked(Boolean(userid));
+    setLikeCount(post.likesCount ?? 0);
+  }, [post, user?._id]);
 
 
   useEffect(() => {
@@ -72,7 +84,7 @@ function PostDetailsPage() {
   }
 
   const stats = [
-    { Icon: Heart, value: post.likesCount ?? 0, label: "Likes" },
+    { Icon: Heart, value: likeCount, label: "Likes" },
     { Icon: MessageCircle, value: post.commentsCount ?? 0, label: "Comments" },
     { Icon: Share2, value: post.sharesCount ?? 0, label: "Shares" },
     {
@@ -87,6 +99,33 @@ function PostDetailsPage() {
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+
+
+  const handleLikePost = async() =>{
+  try{
+    // console.log("handleLikePost")
+    const res = await getPostLikes(post._id)
+    console.log(res.data.liked, "likedddddddd")
+    setLiked(res.data?.liked)
+    setLikeCount(res.data?.likesCount)
+    // if(liked){
+    //   setLikeCount(likeCount + 1)
+    // }else{
+    //   setLikeCount(likeCount - 1)
+    // }
+    
+
+  }
+  catch (err) {
+      console.error("No Likes:", err);
+    } finally {
+      setIsLoading(false);
+   }
+}
+
+
+
+
 
   return (
     <AppLayout>
@@ -110,9 +149,9 @@ function PostDetailsPage() {
             />
           )}
 
-          {/* Right: details */}
+          
           <div className="flex flex-col gap-4">
-            {/* بيانات صاحب البوست + التاريخ + الخصوصية (privacy) */}
+
             <div className="flex items-center gap-3">
               <Avatar src={post.user?.photo} name={post.user?.name} />
               <div>
@@ -149,8 +188,14 @@ function PostDetailsPage() {
             </div>
 
             <div className="flex gap-2">
-              <Button size="sm" variant="flat" startContent={<Heart size={14} />}>
-                Like
+              <Button
+                size="sm"
+                variant={liked ? "solid" : "flat"}
+                color={liked ? "danger" : "default"}
+                startContent={<Heart size={14} fill={liked ? "currentColor" : "none"} />}
+                onPress={handleLikePost}
+              >
+                {liked ? "Liked" : "Like"}
               </Button>
               <Button
                 size="sm"

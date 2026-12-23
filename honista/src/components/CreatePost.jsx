@@ -11,6 +11,7 @@ import {
 } from "@heroui/react";
 import { Globe, ImagePlus, Lock, Send, Users, X } from "lucide-react";
 import { createPost } from "../data/postServices";
+import { Link } from "react-router-dom";
 
 function CreatePost({ onPostCreated }) {
   const currentUser = JSON.parse(localStorage.getItem("user")) || {};
@@ -73,6 +74,7 @@ function CreatePost({ onPostCreated }) {
         {/* Header: Avatar + Name + Privacy Select */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
+            <Link to="/profile" className="flex items-center gap-3 hover:opacity-80 transition">
             <Avatar
               src={currentUser.photo}
               name={currentUser.name}
@@ -88,6 +90,7 @@ function CreatePost({ onPostCreated }) {
                 @{currentUser.username || "member"}
               </p>
             </div>
+            </Link>
           </div>
 
           <Select

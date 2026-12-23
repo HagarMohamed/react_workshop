@@ -1,13 +1,12 @@
 import { Avatar, AvatarGroup, Button, Card, CardBody } from "@heroui/react";
 import { ChevronRight } from "lucide-react";
 import {
-  storyHighlights,
   followers,
   following,
   suggestedUsers,
 } from "../data/mockData.js";
 
-// Small reusable title row: "Followers ........ See all"
+
 function SectionTitle({ title }) {
   return (
     <div className="flex items-center justify-between">
@@ -17,7 +16,6 @@ function SectionTitle({ title }) {
   );
 }
 
-// Row of avatars with an arrow button at the end
 function AvatarRow({ avatars }) {
   return (
     <div className="flex items-center justify-between">
@@ -31,19 +29,10 @@ function AvatarRow({ avatars }) {
   );
 }
 
-// Right column of the profile page.
 function ProfileSidebar() {
   return (
     <Card shadow="sm" className="hidden w-64 shrink-0 self-start lg:block">
       <CardBody className="gap-5">
-        <div className="flex flex-col gap-2">
-          <SectionTitle title="Story Highlights" />
-          <div className="flex gap-2">
-            {storyHighlights.map((src) => (
-              <Avatar key={src} src={src} isBordered color="secondary" size="sm" />
-            ))}
-          </div>
-        </div>
 
         <div className="flex flex-col gap-2">
           <SectionTitle title="Followers" />

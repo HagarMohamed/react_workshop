@@ -219,7 +219,7 @@ const handleLikePost = async() =>{
             </div>
           </div>
         ) : (
-          /* وضع العرض العادي */
+          
           <>
             {post.image && (
               <img

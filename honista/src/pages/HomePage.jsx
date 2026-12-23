@@ -7,20 +7,15 @@ import CreatePost from "../components/CreatePost.jsx";
 
 function HomePage() {
 
-   const [posts, setPosts] = useState([]);
+  const [posts, setPosts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const fetchPosts = async () => {
+   const fetchPosts = async () => {
     try {
       setIsLoading(true);
-      const response = await getAllPosts();
-      console.log("Posts Response:", response);
-
-      const postsList = Array.isArray(response)
-        ? response
-        : response.data?.posts || response.posts || [];
-      setPosts(postsList);
+      const res = await getAllPosts();
+      setPosts(res.data?.posts || []);
     } catch (err) {
       setError(err.response?.data?.message || "Failed to load posts");
     } finally {
