@@ -7,6 +7,7 @@ import HomePage from "./pages/HomePage.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import PostDetailsPage from "./pages/PostDetailPage.jsx";
+import NotificationsPage from "./pages/NotifactionPage.jsx";
 
 function App() {
   const navigate = useNavigate();
@@ -39,6 +40,14 @@ function App() {
           element={
             <ProtectedRoute>
               <PostDetailsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/notification"
+          element={
+            <ProtectedRoute>
+              <NotificationsPage/>
             </ProtectedRoute>
           }
         />

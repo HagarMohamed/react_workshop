@@ -8,7 +8,7 @@ import Logo from "./Logo.jsx";
 const menuItems = [
   { label: "Home", Icon: Home, path: "/home" },
   { label: "Explore", Icon: Compass, path: "/home" },
-  { label: "Notifications", Icon: Bell, path: "/home", badge: 4 },
+  { label: "Notifications", Icon: Bell, path: "/notification", badge: 4 },
   { label: "Bookmarks", Icon: Bookmark, path: "/home" },
 ];
 
