@@ -16,8 +16,10 @@ import AppLayout from "../components/AppLayout.jsx";
 import CommentSection from "../components/CommentSection.jsx";
 import { getPostLikes, getSinglePost } from "../data/postServices.js";
 import { useEffect, useState } from "react";
+import { useAuth } from "../context/AuthContext.jsx";
 
 function PostDetailsPage() {
+  const {logout} = useAuth();
   
    const { id } = useParams();
    const navigate = useNavigate();
@@ -49,6 +51,9 @@ useEffect(() => {
         const postData = await getSinglePost(id);
         setPost(postData.data?.post);
       } catch (err) {
+        if (err.response?.status === 401) {
+        logout();
+      }
         setError(err.response?.data?.message || "Failed to load post details");
       } finally {
         setIsLoading(false);
