@@ -1,6 +1,5 @@
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { HeroUIProvider } from "@heroui/react";
-
 import LoginPage from "./pages/LoginPage.jsx";
 import SignupPage from "./pages/SignupPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
@@ -8,12 +7,13 @@ import ProfilePage from "./pages/ProfilePage.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import PostDetailsPage from "./pages/PostDetailPage.jsx";
 import NotificationsPage from "./pages/NotifactionPage.jsx";
+import BookmarksPage from "./pages/BookmarksPage.jsx";
 
 function App() {
   const navigate = useNavigate();
 
   return (
-    // navigate lets HeroUI links use react-router instead of reloading the page
+    
     <HeroUIProvider navigate={navigate}>
       <Routes>
         <Route path="/" element={<Navigate to="/login" replace />} />
@@ -48,6 +48,14 @@ function App() {
           element={
             <ProtectedRoute>
               <NotificationsPage/>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/bookmark"
+          element={
+            <ProtectedRoute>
+              <BookmarksPage/>
             </ProtectedRoute>
           }
         />

@@ -45,3 +45,17 @@ export const uploadUserPhoto = async (photoFile) => {
 
   return response.data;
 };
+
+
+export const getUserBookmarks = async () => {
+  const token = localStorage.getItem("token");
+
+  const { data } = await axios.get(`${USERS_URL}/bookmarks`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      token: token,
+    },
+  });
+
+  return data;
+};

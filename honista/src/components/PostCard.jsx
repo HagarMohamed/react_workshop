@@ -3,6 +3,7 @@ import { Avatar, Button, Card, CardBody, CardHeader, Dropdown, DropdownItem, Dro
 import { Heart, MessageCircle, Send, MoreHorizontal, Pencil, Trash2, X, ImagePlus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { deletePost, getPostLikes, updatePost } from "../data/postServices";
+import BookmarkButton from "./BookmarkButton";
 
 
 function PostCard({ post, onPostUpdated }) {
@@ -264,6 +265,13 @@ const handleLikePost = async() =>{
           >
             <MessageCircle size={18} />
             {post.commentsCount ?? 0}
+          </button>
+
+          <button
+            onClick={openPost}
+            className="flex items-center gap-1 hover:text-slate-900"
+          >
+            <BookmarkButton isBookMarked={post.bookmarked} postId={post._id}/>
           </button>
 
           <Send size={18} />

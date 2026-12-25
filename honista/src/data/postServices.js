@@ -106,3 +106,24 @@ export const getPostLikes = async (postId) => {
   console.log("response likeess", response.data)
   return response.data;
 };
+
+
+
+
+
+export const togglePostBookmark = async (postId) => {
+  const token = localStorage.getItem("token");
+
+  const { data } = await axios.put(
+    `${POSTS_URL}/${postId}/bookmark`,
+    {},
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        token: token,
+      },
+    }
+  );
+
+  return data;
+};

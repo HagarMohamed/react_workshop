@@ -86,7 +86,7 @@ const getNotificationUI = (item) => {
         console.error("Failed to mark notification as read:", err);
       }
     }
-    if (item.entityType === "post" && item.entityId && !item.entity?.unavailable) {
+    if (item.entityType === "post" && item.entityId && !item.entity) {
       navigate(`/post/${item.entityId}`);
     } else if (item.entityType === "user" && item.entityId) {
       navigate(`/profile`);

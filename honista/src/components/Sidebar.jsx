@@ -32,7 +32,7 @@ function Sidebar() {
   { label: "Home", Icon: Home, path: "/home" },
   { label: "Explore", Icon: Compass, path: "/home" },
   { label: "Notifications", Icon: Bell, path: "/notification", badge: unreadCount },
-  { label: "Bookmarks", Icon: Bookmark, path: "/home" },
+  { label: "Bookmarks", Icon: Bookmark, path: "/bookmark" },
 ];
 
   return (
@@ -42,7 +42,6 @@ function Sidebar() {
 
         <nav className="flex flex-col gap-1">
           {menuItems.map(({ label, Icon, path, badge }) => {
-            // Only the first item with this path is highlighted
             const isActive = label === "Home" && location.pathname === path;
 
             return (
