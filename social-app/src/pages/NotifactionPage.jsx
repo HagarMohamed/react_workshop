@@ -4,10 +4,12 @@ import { Bell, CheckCheck, Heart, MessageCircle, Share2, UserPlus } from "lucide
 import AppLayout from "../components/AppLayout.jsx";
 import { useNavigate } from "react-router-dom";
 import { getNotifications, markAllNotificationsAsRead, markNotificationAsRead } from "../data/notifacation.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
 
 
 function NotificationsPage() {
+   const {logout} = useAuth();
 
   const navigate = useNavigate();
   const [notifications, setNotifications] = useState([]);
@@ -22,6 +24,9 @@ function NotificationsPage() {
         const res = await getNotifications(isUnreadOnly, 1, 20);
         setNotifications(res.data?.notifications || []);
       } catch (err) {
+        if (err.response?.status === 401) {
+        logout();
+      }
         console.error("Failed to fetch notifications:", err);
       } finally {
         setIsLoading(false);

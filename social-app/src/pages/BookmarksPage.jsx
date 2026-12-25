@@ -19,11 +19,14 @@ import {
 import AppLayout from "../components/AppLayout.jsx";
 import { getUserBookmarks } from "../data/userService.js";
 import BookmarkCard from "../components/BookmarkCard.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 
 
 function BookmarksPage() {
+
+  const {logout } = useAuth();
+
   const [savedPosts, setSavedPosts] = useState([]);
-  const [searchQuery, setSearchQuery] = useState("");
   const [isLoading, setIsLoading] = useState(true);
 
  const fetchBookmarks = async () => {
@@ -35,6 +38,9 @@ function BookmarksPage() {
         const list = res.data?.bookmarks || [];
         setSavedPosts(list);
       } catch (err) {
+        if (err.response?.status === 401) {
+        logout();
+      }
         console.error("Failed to fetch bookmarks:", err);
       } finally {
         setIsLoading(false);
@@ -46,11 +52,7 @@ function BookmarksPage() {
     }, []);
 
 
-    const filteredPosts = savedPosts.filter(
-    (post) =>
-      post.body?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      post.user?.name?.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+
 
   return (
     <AppLayout>

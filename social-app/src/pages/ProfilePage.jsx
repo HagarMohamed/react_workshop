@@ -6,10 +6,13 @@ import ProfileSidebar from "../components/ProfileSidebar.jsx";
 import { profilePhotos } from "../data/mockData.js";
 import { useEffect, useState } from "react";
 import { getUserPosts, getUserProfile } from "../data/userService.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
 const tabNames = ["Posts", "Reels", "Saved", "Liked Posts", "Tagged"];
 
 function ProfilePage() {
+
+  const {logout} = useAuth();
 
    const [userData, setUserData] = useState(null);
   const [userPosts, setUserPosts] = useState([]);
@@ -31,6 +34,9 @@ function ProfilePage() {
         );
         setUserData(user);
     }catch (err) {
+      if (err.response?.status === 401) {
+        logout();
+      }
         console.error("Profile error:", err);
       } finally {
         setIsLoading(false);
@@ -58,6 +64,9 @@ function ProfilePage() {
           setUserPosts(postsRes.data?.posts || postsRes.posts || []);
         }
       } catch (err) {
+        if (err.response?.status === 401) {
+        logout();
+      }
         console.error("Profile error:", err);
       } finally {
         setIsLoading(false);

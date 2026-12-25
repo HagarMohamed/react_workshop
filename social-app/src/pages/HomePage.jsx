@@ -4,8 +4,10 @@ import ExplorePanel from "../components/ExplorePanel.jsx";
 import { getAllPosts } from "../data/postServices.js";
 import { useEffect, useState } from "react";
 import CreatePost from "../components/CreatePost.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 
 function HomePage() {
+  const {logout} = useAuth();
 
   const [posts, setPosts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -17,6 +19,9 @@ function HomePage() {
       const res = await getAllPosts();
       setPosts(res.data?.posts || []);
     } catch (err) {
+      if (err.response?.status === 401) {
+        logout();
+      }
       setError(err.response?.data?.message || "Failed to load posts");
     } finally {
       setIsLoading(false);

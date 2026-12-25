@@ -10,8 +10,11 @@ import { loginUser } from "../data/authService.js";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "../schema/loginSchema.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
 function LoginPage() {
+
+  const { login } = useAuth();
   const navigate = useNavigate();
    const [apiError, setApiError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -36,6 +39,7 @@ function LoginPage() {
       const response = await loginUser(formData);
 
       if (response.success) {
+        login(response.data?.token, response.data?.user)
         navigate("/home");
       } else {
         setApiError(response.message || "Invalid email or password");
