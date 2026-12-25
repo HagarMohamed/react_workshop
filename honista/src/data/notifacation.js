@@ -36,3 +36,38 @@ export const markNotificationAsRead = async (notificationId) => {
 
   return data;
 };
+
+
+export const getUnreadCount = async () => {
+  const token = localStorage.getItem("token");
+
+  const { data } = await axios.get(`${NOTIFICATIONS_URL}/unread-count`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      token: token,
+    },
+  });
+
+  return data;
+};
+
+
+
+
+export const markAllNotificationsAsRead = async () => {
+  const token = localStorage.getItem("token");
+
+  const { data } = await axios.patch(
+    `${NOTIFICATIONS_URL}/read-all`,
+    {},
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        token: token,
+      },
+    }
+  );
+
+  return data;
+};
+

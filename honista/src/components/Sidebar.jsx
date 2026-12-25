@@ -3,18 +3,37 @@ import { Home, Compass, MessageCircle, Bell, Bookmark } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import Logo from "./Logo.jsx";
+import { useEffect, useState } from "react";
+import { getUnreadCount } from "../data/notifacation.js";
 
-// Menu items. "badge" is the red unread counter (optional).
-const menuItems = [
-  { label: "Home", Icon: Home, path: "/home" },
-  { label: "Explore", Icon: Compass, path: "/home" },
-  { label: "Notifications", Icon: Bell, path: "/notification", badge: 4 },
-  { label: "Bookmarks", Icon: Bookmark, path: "/home" },
-];
 
 function Sidebar() {
   const navigate = useNavigate();
   const location = useLocation();
+  const [unreadCount, setUnreadCount] = useState(0);
+
+
+   const fetchUnreadCount = async () => {
+      try {
+        const count = await getUnreadCount();
+        console.log(count, "count notification")
+        setUnreadCount(count.data?.unreadCount);
+      } catch (err) {
+        console.error("Failed to fetch unread count:", err);
+      }
+    };
+
+  useEffect(() => {
+    fetchUnreadCount();
+  }, [location.pathname]); 
+
+
+  const menuItems = [
+  { label: "Home", Icon: Home, path: "/home" },
+  { label: "Explore", Icon: Compass, path: "/home" },
+  { label: "Notifications", Icon: Bell, path: "/notification", badge: unreadCount },
+  { label: "Bookmarks", Icon: Bookmark, path: "/home" },
+];
 
   return (
     <aside className="hidden w-56 shrink-0 flex-col justify-between p-4 md:flex">

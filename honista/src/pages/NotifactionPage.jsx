@@ -3,7 +3,7 @@ import { Avatar, Button, Card, CardBody, Tab, Tabs } from "@heroui/react";
 import { Bell, CheckCheck, Heart, MessageCircle, Share2, UserPlus } from "lucide-react";
 import AppLayout from "../components/AppLayout.jsx";
 import { useNavigate } from "react-router-dom";
-import { getNotifications, markNotificationAsRead } from "../data/notifacation.js";
+import { getNotifications, markAllNotificationsAsRead, markNotificationAsRead } from "../data/notifacation.js";
 
 
 
@@ -13,6 +13,7 @@ function NotificationsPage() {
   const [notifications, setNotifications] = useState([]);
   const [activeTab, setActiveTab] = useState("all");
   const [isLoading, setIsLoading] = useState(true);
+  const [isMarkingAll, setIsMarkingAll] = useState(false);
 
   const fetchNotifications = async () => {
       try {
@@ -91,6 +92,25 @@ const getNotificationUI = (item) => {
       navigate(`/profile`);
     }
   };
+
+
+  const handleMarkAllRead = async () => {
+  try {
+    setIsMarkingAll(true);
+    await markAllNotificationsAsRead();
+    if (activeTab === "unread") {
+      setNotifications([]);
+    } else {
+      const newNotifications = notifications.map((notification) =>({ ...notification, isRead: true } 
+          ));
+        setNotifications((newNotifications))
+    }
+  } catch (err) {
+    console.error("Failed to mark all as read:", err);
+  } finally {
+    setIsMarkingAll(false);
+  }
+};
   
 
   return (
@@ -117,8 +137,10 @@ const getNotificationUI = (item) => {
                 size="sm"
                 variant="flat"
                 color="primary"
-                startContent={<CheckCheck size={15} />}
-              >
+                isLoading={isMarkingAll}
+                onPress={handleMarkAllRead}
+                startContent={!isMarkingAll && <CheckCheck size={15} />}
+                >
                 Mark all as read
               </Button>
             </div>
