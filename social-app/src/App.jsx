@@ -8,6 +8,7 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import PostDetailsPage from "./pages/PostDetailPage.jsx";
 import NotificationsPage from "./pages/NotifactionPage.jsx";
 import BookmarksPage from "./pages/BookmarksPage.jsx";
+import ExplorePage from "./pages/ExplorePage.jsx";
 
 function App() {
   const navigate = useNavigate();
@@ -24,6 +25,14 @@ function App() {
         element={
           <ProtectedRoute>
             <HomePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/explore"
+        element={
+          <ProtectedRoute>
+            <ExplorePage />
           </ProtectedRoute>
         }
       />

@@ -17,6 +17,7 @@ import CommentSection from "../components/CommentSection.jsx";
 import { getPostLikes, getSinglePost } from "../data/postServices.js";
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext.jsx";
+import PostSkeleton from "../components/PostSkeleton.jsx";
 
 function PostDetailsPage() {
   const {logout} = useAuth();
@@ -67,7 +68,7 @@ useEffect(() => {
   if (isLoading) {
     return (
       <AppLayout>
-        <p className="p-10 text-center text-slate-500">Loading post...</p>
+        <PostSkeleton count={3}/>
       </AppLayout>
     );
   }

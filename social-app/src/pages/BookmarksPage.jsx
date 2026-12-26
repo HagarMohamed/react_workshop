@@ -20,6 +20,7 @@ import AppLayout from "../components/AppLayout.jsx";
 import { getUserBookmarks } from "../data/userService.js";
 import BookmarkCard from "../components/BookmarkCard.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
+import PostSkeleton from "../components/PostSkeleton.jsx";
 
 
 function BookmarksPage() {
@@ -78,10 +79,8 @@ function BookmarksPage() {
         </Card>
 
        {isLoading ? (
-          <p className="py-10 text-center text-sm text-slate-400">
-            Loading saved posts...
-          </p>
-        ) : filteredPosts.length === 0 ? (
+          <PostSkeleton count={3}/>
+        ) : savedPosts.length === 0 ? (
           <Card shadow="sm" className="rounded-2xl border border-slate-100 bg-white">
             <CardBody className="flex flex-col items-center justify-center gap-2 py-14 text-center">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
@@ -97,7 +96,7 @@ function BookmarksPage() {
           </Card>
         ) : (
           <div className="flex flex-col gap-3">
-            {filteredPosts.map((post) => (
+            {savedPosts.map((post) => (
               <BookmarkCard post={post} key={post.id} updateBookmarks={fetchBookmarks}/>
             ))}
           </div>

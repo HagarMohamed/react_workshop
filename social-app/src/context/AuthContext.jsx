@@ -10,6 +10,7 @@ export function AuthProvider({ children }) {
     return savedUser ? JSON.parse(savedUser) : null;
   });
 
+  const [count, setcount] = useState(0);
   
   const login = (newToken, userData) => {
     localStorage.setItem("token", newToken);
@@ -27,8 +28,14 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
+  const setNotificationCount = (number) =>{
+
+    setcount(number)
+
+  }
+
   return (
-    <AuthContext.Provider value={{ token, user, login, logout }}>
+    <AuthContext.Provider value={{ token, user, login, logout, count, setNotificationCount }}>
       {children}
     </AuthContext.Provider>
   );

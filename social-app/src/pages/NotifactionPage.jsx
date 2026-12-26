@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Avatar, Button, Card, CardBody, Tab, Tabs } from "@heroui/react";
+import { Avatar, Button, Card, CardBody, Spinner, Tab, Tabs } from "@heroui/react";
 import { Bell, CheckCheck, Heart, MessageCircle, Share2, UserPlus } from "lucide-react";
 import AppLayout from "../components/AppLayout.jsx";
 import { useNavigate } from "react-router-dom";
@@ -9,7 +9,7 @@ import { useAuth } from "../context/AuthContext.jsx";
 
 
 function NotificationsPage() {
-   const {logout} = useAuth();
+   const {logout, count, setNotificationCount} = useAuth();
 
   const navigate = useNavigate();
   const [notifications, setNotifications] = useState([]);
@@ -84,14 +84,16 @@ const getNotificationUI = (item) => {
         const newNotifications = notifications.map((notification) =>
             notification._id === item._id ? { ...notification, isRead: true } : notification
           )
-        setNotifications((newNotifications)
+        setNotifications((newNotifications));
          // fetchNotifications();
-        );
+         
+        
+        setNotificationCount(count - 1)
       } catch (err) {
         console.error("Failed to mark notification as read:", err);
       }
     }
-    if (item.entityType === "post" && item.entityId && !item.entity) {
+    if (item.entityType === "post" && item.entityId && item.entity) {
       navigate(`/post/${item.entityId}`);
     } else if (item.entityType === "user" && item.entityId) {
       navigate(`/profile`);
@@ -114,6 +116,7 @@ const getNotificationUI = (item) => {
     console.error("Failed to mark all as read:", err);
   } finally {
     setIsMarkingAll(false);
+    setNotificationCount(0)
   }
 };
   
@@ -162,9 +165,9 @@ const getNotificationUI = (item) => {
             </Tabs>
 
             {isLoading ? (
-              <p className="py-8 text-center text-sm text-slate-400">
-                Loading notifications...
-              </p>
+               <div className="flex justify-center py-10">
+                <Spinner color="primary" size="md" />
+              </div>
             ) : notifications.length === 0 ? (
               <p className="py-8 text-center text-sm text-slate-400">
                 No notifications found.
