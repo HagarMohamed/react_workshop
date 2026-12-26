@@ -60,3 +60,17 @@ export const loginUser = async (credentials) => {
 // }
 
 
+export const changePassword = async (pass, newPass) => {
+
+  const token = localStorage.getItem("token");
+  
+  const newPassword = {"password": pass, "newPassword": newPass}
+  const response = await axios.patch(`${BASE_URL}/users/change-password`, newPassword, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  console.log("response", response);
+  
+  return response.data;
+}; 

@@ -1,14 +1,22 @@
 import { Avatar, Button, Link } from "@heroui/react";
-import { BadgeCheck, MapPin, Link as LinkIcon, CalendarDays, Mail, Camera } from "lucide-react";
+import {
+  BadgeCheck,
+  MapPin,
+  Link as LinkIcon,
+  CalendarDays,
+  Mail,
+  Camera,
+} from "lucide-react";
 import { uploadUserPhoto } from "../data/userService";
 import { useRef, useState } from "react";
+import ChangePasswordModal from "./ChangePasswordModal";
 
 function ProfileHeader({ user, postsCount = 0, onProfileUpdated }) {
   const fileInputRef = useRef(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   if (!user) return null;
-
 
   const handlePhotoChange = async (e) => {
     const file = e.target.files?.[0];
@@ -40,9 +48,18 @@ function ProfileHeader({ user, postsCount = 0, onProfileUpdated }) {
 
   const statItems = [
     { label: "Posts", value: user.postsCount ?? postsCount },
-    { label: "Followers", value: user.followersCount ?? user.followers?.length ?? 0 },
-    { label: "Following", value: user.followingCount ?? user.following?.length ?? 0 },
-    { label: "Bookmarks", value: user.bookmarksCount ?? user.bookmarks?.length ?? 0 },
+    {
+      label: "Followers",
+      value: user.followersCount ?? user.followers?.length ?? 0,
+    },
+    {
+      label: "Following",
+      value: user.followingCount ?? user.following?.length ?? 0,
+    },
+    {
+      label: "Bookmarks",
+      value: user.bookmarksCount ?? user.bookmarks?.length ?? 0,
+    },
   ];
 
   const joinedDate = user.createdAt
@@ -63,14 +80,14 @@ function ProfileHeader({ user, postsCount = 0, onProfileUpdated }) {
       <div className="p-4">
         <div className="-mt-14 flex items-end justify-between">
           <div className="relative">
-          <Avatar
+            <Avatar
               src={user.photo}
               name={user.name}
               isBordered
               className={`h-24 w-24 border-white ${isUploading ? "opacity-50" : ""}`}
             />
 
-             <input
+            <input
               ref={fileInputRef}
               type="file"
               accept="image/*"
@@ -86,21 +103,25 @@ function ProfileHeader({ user, postsCount = 0, onProfileUpdated }) {
             >
               <Camera size={15} />
             </button>
-            </div>
-
+          </div>
+          <Button
+            color="primary"
+            size="sm"
+            radius="full"
+            onPress={() => setIsModalOpen(true)}
+          >
+            Change Password
+          </Button>
         </div>
 
-       
         <div className="mt-2 flex items-center gap-1">
           <h1 className="text-lg font-semibold text-slate-800">{user.name}</h1>
           <BadgeCheck size={18} className="text-sky-500" />
         </div>
         <p className="text-sm text-slate-400">@{user.username}</p>
 
-        
         {user.bio && <p className="mt-2 text-sm text-slate-700">{user.bio}</p>}
 
-       
         <div className="mt-2 flex flex-wrap gap-4 text-xs text-slate-500">
           {user.email && (
             <span className="flex items-center gap-1">
@@ -128,7 +149,6 @@ function ProfileHeader({ user, postsCount = 0, onProfileUpdated }) {
           </span>
         </div>
 
-        
         <div className="mt-4 grid grid-cols-4 border-t border-slate-100 pt-3 text-center">
           {statItems.map((item) => (
             <div key={item.label}>
@@ -138,6 +158,7 @@ function ProfileHeader({ user, postsCount = 0, onProfileUpdated }) {
           ))}
         </div>
       </div>
+      <ChangePasswordModal  isOpen={isModalOpen} onOpenChange={setIsModalOpen}/>
     </div>
   );
 }

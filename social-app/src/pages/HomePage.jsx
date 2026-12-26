@@ -5,6 +5,7 @@ import { getAllPosts } from "../data/postServices.js";
 import { useEffect, useState } from "react";
 import CreatePost from "../components/CreatePost.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
+import PostSkeleton from "../components/PostSkeleton.jsx";
 
 function HomePage() {
   const {logout} = useAuth();
@@ -16,6 +17,7 @@ function HomePage() {
    const fetchPosts = async () => {
     try {
       setIsLoading(true);
+      //await new Promise((resolve) => setTimeout(resolve, 2000));
       const res = await getAllPosts();
       setPosts(res.data?.posts || []);
     } catch (err) {
@@ -32,16 +34,16 @@ function HomePage() {
     fetchPosts();
   }, []);
 
-  if (isLoading) return <p className="text-center p-10">Loading posts...</p>;
+  //if (isLoading) return <p className="text-center p-10">Loading posts...</p>;
   if (error) return <p className="text-center text-red-500 p-10">{error}</p>;
 
 
   return (
     <AppLayout>
       <div className="flex gap-4">
-        {/* Feed */}
         <div className="flex flex-1 flex-col gap-4">
           <CreatePost onPostCreated={fetchPosts}/>
+          {isLoading && <PostSkeleton count={3}/>}
           {posts.map((post) => (
             <PostCard key={post.id} post={post}  onPostUpdated={fetchPosts}/>
           ))}
