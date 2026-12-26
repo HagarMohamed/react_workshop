@@ -7,6 +7,7 @@ import { profilePhotos } from "../data/mockData.js";
 import { useEffect, useState } from "react";
 import { getUserPosts, getUserProfile } from "../data/userService.js";
 import { useAuth } from "../context/AuthContext.jsx";
+import PostSkeleton from "../components/PostSkeleton.jsx";
 
 const tabNames = ["Posts", "Reels", "Saved", "Liked Posts", "Tagged"];
 
@@ -47,7 +48,7 @@ function ProfilePage() {
   const fetchProfileDataWithPosts = async () => {
       try {
         setIsLoading(true);
-
+        await new Promise((resolve) => setTimeout(resolve, 2000));
         const profileRes = await getUserProfile();
         console.log("Profile Response:", profileRes);
 
@@ -81,9 +82,10 @@ function ProfilePage() {
 if (isLoading) {
     return (
       <AppLayout>
-        <p className="p-10 text-center text-slate-500">Loading profile...</p>
+        <PostSkeleton count={3}/>
       </AppLayout>
     );
+    
   }
 
   return (

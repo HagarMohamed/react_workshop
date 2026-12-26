@@ -21,6 +21,7 @@
     "react-dom": "^18.3.1",
     "react-hook-form": "^7.93.0",
     "react-router-dom": "^6.28.0",
+    "sweetalert2": "^11.26.33",
     "zod": "^4.6.7"
   },
   "devDependencies": {

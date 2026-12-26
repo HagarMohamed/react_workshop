@@ -4,6 +4,7 @@ import { Heart, MessageCircle, Send, MoreHorizontal, Pencil, Trash2, X, ImagePlu
 import { useNavigate } from "react-router-dom";
 import { deletePost, getPostLikes, updatePost } from "../data/postServices";
 import BookmarkButton from "./BookmarkButton";
+import Swal from "sweetalert2";
 
 
 function PostCard({ post, onPostUpdated }) {
@@ -36,8 +37,19 @@ useEffect(() => {
   };
 
 
-  const handleDelete = async () => {
-    try {
+const handleDelete = async () => {
+  const result = await Swal.fire({
+    title: "Delete post?",
+    text: "You won't be able to undo this!",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#ef4444",
+    confirmButtonText: "Yes, delete it",
+  });
+
+  if (!result.isConfirmed) return;
+
+   try {
       setIsLoading(true);
       await deletePost(post._id || post.id);
       if (onPostUpdated) onPostUpdated(); 
@@ -46,7 +58,20 @@ useEffect(() => {
     } finally {
       setIsLoading(false);
     }
-  };
+};
+
+
+  // const handleDelete = async () => {
+  //   try {
+  //     setIsLoading(true);
+  //     await deletePost(post._id || post.id);
+  //     if (onPostUpdated) onPostUpdated(); 
+  //   } catch (err) {
+  //     console.error("Failed to delete post:", err);
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
 
 
 
